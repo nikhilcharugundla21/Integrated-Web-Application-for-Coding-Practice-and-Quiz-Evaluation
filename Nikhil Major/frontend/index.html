@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Interview Preparation Platform - Practice coding, quizzes, and AI-powered virtual interviews">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Interview Preparation Platform</title>
+    
+    <!-- API Configuration: Local development - backend runs on localhost:5000 -->
+    <script id="api-config" data-api-url="http://localhost:5000/api"></script>
+    
+    <!-- Chart.js for Progress Trend Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Flatpickr for Date/Time Picker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <link rel="stylesheet" href="css/design-system.css?v=1">
+</head>
+<body>
+    <div id="app">
+        <!-- Login/Register Page -->
+        <div id="auth-page" class="page active">
+            <div class="auth-container">
+                <!-- Left Side - Illustration -->
+                <div class="auth-illustration">
+                    <div class="illustration-content">
+                        <div class="illustration-figure">
+                            <div class="illustration-desk">
+                                <div class="illustration-laptop"></div>
+                            </div>
+                            <div class="illustration-person"></div>
+                            <div class="illustration-books"></div>
+                            <div class="illustration-lamp"></div>
+                            <div class="illustration-plant"></div>
+                            <div class="illustration-speech-bubble">...</div>
+                        </div>
+                        <div class="illustration-shapes">
+                            <div class="shape shape-1"></div>
+                            <div class="shape shape-2"></div>
+                            <div class="shape shape-3"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Login Form -->
+                <div class="auth-form-container">
+                    <div class="auth-form-wrapper">
+                        <h1 class="auth-title">Login</h1>
+                        
+                        <!-- Login Form -->
+                        <div id="login-form" class="auth-form active">
+                            <div class="input-group">
+                                <input type="text" id="login-username" placeholder="Username" required>
+                                <span class="input-icon">👤</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="password" id="login-password" placeholder="Password" required>
+                                <span class="input-icon password-toggle" onclick="togglePassword('login-password')">👁️</span>
+                            </div>
+                            <button onclick="login()" class="btn-login">Login</button>
+                            <div id="login-error" class="error-message"></div>
+                        </div>
+                        
+                        <!-- Register Form -->
+                        <div id="register-form" class="auth-form">
+                            <div class="input-group">
+                                <input type="text" id="reg-username" placeholder="Username" required>
+                                <span class="input-icon">👤</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="reg-firstname" placeholder="First Name (Alphabets only)" required pattern="[A-Za-z\s]+" title="Only alphabets allowed">
+                                <span class="input-icon">👤</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="reg-lastname" placeholder="Last Name (Alphabets only)" required pattern="[A-Za-z\s]+" title="Only alphabets allowed">
+                                <span class="input-icon">👤</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="reg-regno" placeholder="Registration Number (e.g., RA123456)" required pattern="[A-Za-z0-9]+" title="Alphanumeric only">
+                                <span class="input-icon">🔢</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" id="reg-college-email" placeholder="College Email (@srmist.edu.in)" required>
+                                <span class="input-icon">✉️</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="password" id="reg-password" placeholder="Password" required 
+                                       oninput="checkPasswordStrength(this.value)" 
+                                       onfocus="showPasswordStrength()"
+                                       onblur="hidePasswordStrengthIfEmpty()">
+                                <span class="input-icon password-toggle" onclick="togglePassword('reg-password')" title="Toggle password visibility">👁️</span>
+                                <div id="password-strength" class="password-strength-indicator" style="display: none;">
+                                    <div class="strength-bar">
+                                        <div id="strength-fill" class="strength-fill"></div>
+                                    </div>
+                                    <div id="strength-text" class="strength-text"></div>
+                                    <div id="strength-requirements" class="strength-requirements"></div>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <input type="password" id="reg-confirm-password" placeholder="Confirm Password" required
+                                       oninput="checkPasswordMatch()">
+                                <span class="input-icon password-toggle" onclick="togglePassword('reg-confirm-password')" title="Toggle password visibility">👁️</span>
+                                <div id="password-match-indicator" class="password-match-indicator" style="display: none;"></div>
+                            </div>
+                            <div class="input-group">
+                                <select id="reg-role" required onchange="handleRoleChange()">
+                                    <option value="">Select Role</option>
+                                    <option value="student">Student</option>
+                                    <option value="faculty">Faculty</option>
+                                </select>
+                            </div>
+                            <div class="input-group" id="reg-batch-group" style="display: none;">
+                                <select id="reg-batch">
+                                    <option value="">Select Batch</option>
+                                </select>
+                                <span class="input-icon">👥</span>
+                            </div>
+                            <button onclick="register()" class="btn-login">Register</button>
+                            <div id="register-error" class="error-message"></div>
+                        </div>
+                        
+                        <div class="auth-switch">
+                            <span id="auth-switch-text">Don't have account? </span>
+                            <a href="#" id="auth-switch-link" onclick="toggleAuthForm(); return false;">Signup</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Application -->
+        <div id="main-app" class="page">
+            <!-- Navigation -->
+            <nav class="navbar topbar">
+                <div class="nav-left">
+                    <button class="mobile-menu-toggle" onclick="toggleMobileMenu(); return false;" aria-label="Toggle menu">☰</button>
+                    <img src="assets/Logo.jpg" alt="CodePractice Logo" class="nav-logo" onerror="this.style.display='none'">
+                </div>
+                <div class="nav-center" id="nav-center">
+                    <a href="#" class="nav-link" onclick="showDashboard(); return false;">Dashboard</a>
+                    <a href="#" class="nav-link" onclick="showCodePractice(); return false;">CodePractice</a>
+                        <div class="nav-dropdown">
+                            <button class="nav-link dropdown-toggle" onclick="toggleNonTechnicalMenu(); return false;">Non-Technical ▼</button>
+                            <div class="dropdown-menu" id="non-technical-menu">
+                                <a href="#" onclick="showNonTechnical(); return false;">Non-Technical</a>
+                                <a href="#" onclick="showQuizPage(); return false;">Quiz</a>
+                                <a href="#" id="assessment-menu-link" onclick="showAssessmentPage(); return false;" style="display: none;">Assessment</a>
+                                <a href="#" id="student-assessment-menu-link" onclick="showStudentAssessmentsPage(); return false;" style="display: none;">Assessment</a>
+                            </div>
+                        </div>
+                    <a href="#" class="nav-link" onclick="showResources(); return false;">Resources</a>
+                    <div class="nav-dropdown">
+                        <button class="nav-link dropdown-toggle" onclick="toggleInterviewMenu(); return false;">Interview ▼</button>
+                        <div class="dropdown-menu" id="interview-menu">
+                            <a href="#" onclick="showInterview(); return false;">AI Virtual Interview</a>
+                            <a href="#" onclick="showCompanies(); return false;">Company-wise Interview Preparation</a>
+                        </div>
+                    </div>
+                    <a href="#" class="nav-link" id="users-nav-link" onclick="showUsers(); return false;" style="display: none;">Users</a>
+                    <a href="#" class="nav-link" onclick="showLeaderboard(); return false;">Leaderboard</a>
+                </div>
+                <div class="nav-right">
+                    <span id="user-info"></span>
+                    <!-- Notification Bell Icon -->
+                    <div class="notification-container">
+                        <button class="notification-bell" onclick="toggleNotificationDropdown(); return false;" id="notification-bell-btn">
+                            <span class="bell-icon">🔔</span>
+                            <span class="notification-badge" id="notification-badge" style="display: none;">0</span>
+                        </button>
+                        <!-- Notification Dropdown -->
+                        <div class="notification-dropdown" id="notification-dropdown" style="display: none;">
+                            <div class="notification-header">
+                                <h3>Notifications</h3>
+                                <button class="mark-all-read-btn" onclick="markAllNotificationsRead(); return false;">Mark all as read</button>
+                            </div>
+                            <div class="notification-list" id="notification-list">
+                                <div class="notification-empty">No notifications</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="btn btn-sm">Logout</button>
+                </div>
+            </nav>
+            
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page-content">
+                <h2 class="dash-title">Dashboard</h2>
+                
+                <!-- Student Dashboard -->
+                <div id="student-dashboard" class="dashboard-grid">
+                    <!-- Placement Readiness Score Card -->
+                    <div class="card placement-readiness-card" style="grid-column: 1 / -1;">
+                        <h3>🎯 Placement Readiness Score</h3>
+                        <div id="placement-readiness-content">
+                            <div class="placement-score-main">
+                                <div class="score-circle">
+                                    <span id="placement-score-value">0</span>
+                                    <span class="score-max">/ 100</span>
+                                </div>
+                            </div>
+                            <div class="placement-breakdown">
+                                <div class="breakdown-item clickable-score" onclick="navigateToCodePractice()" title="Click to practice coding">
+                                    <span class="breakdown-label">Code Practice:</span>
+                                    <span class="breakdown-value" id="code-practice-score">0%</span>
+                                </div>
+                                <div class="breakdown-item clickable-score" onclick="navigateToNonTechnical()" title="Click to practice non-technical quizzes">
+                                    <span class="breakdown-label">Non-Technical:</span>
+                                    <span class="breakdown-value" id="non-technical-score">0%</span>
+                                </div>
+                                <div class="breakdown-item clickable-score" onclick="navigateToInterview()" title="Click to start AI Virtual Interview">
+                                    <span class="breakdown-label">AI Virtual Interview:</span>
+                                    <span class="breakdown-value" id="interview-score">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Progress Trend Graph -->
+                    <div class="card" style="grid-column: 1 / -1; margin-top: 20px;">
+                        <h3>📈 Progress Trend (Last 7 Days)</h3>
+                        <div style="position: relative; height: 300px; padding: 20px;">
+                            <canvas id="progress-trend-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Daily Streak System -->
+                    <div class="card" style="grid-column: 1 / -1; margin-top: 20px;">
+                        <h3>🔥 Daily Streaks</h3>
+                        <div id="streak-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px;">
+                            <div class="streak-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 12px; text-align: center; color: white;">
+                                <div style="font-size: 48px; font-weight: bold; margin-bottom: 10px;" id="coding-streak">0</div>
+                                <div style="font-size: 16px; opacity: 0.9;">💻 Coding Streak</div>
+                                <div style="font-size: 12px; margin-top: 5px; opacity: 0.7;">Days in a row</div>
+                            </div>
+                            <div class="streak-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 20px; border-radius: 12px; text-align: center; color: white;">
+                                <div style="font-size: 48px; font-weight: bold; margin-bottom: 10px;" id="quiz-streak">0</div>
+                                <div style="font-size: 16px; opacity: 0.9;">📝 Quiz Streak</div>
+                                <div style="font-size: 12px; margin-top: 5px; opacity: 0.7;">Days in a row</div>
+                            </div>
+                            <div class="streak-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 20px; border-radius: 12px; text-align: center; color: white;">
+                                <div style="font-size: 48px; font-weight: bold; margin-bottom: 10px;" id="interview-streak">0</div>
+                                <div style="font-size: 16px; opacity: 0.9;">🎤 Interview Streak</div>
+                                <div style="font-size: 12px; margin-top: 5px; opacity: 0.7;">Days in a row</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty/Admin Dashboard -->
+                <div id="faculty-admin-dashboard" style="display: none;">
+                    <div class="dashboard-header">
+                        <h2>Batch Analytics Dashboard</h2>
+                        <p class="section-description">Monitor student performance and identify areas for improvement</p>
+                    </div>
+                    
+                    <!-- Placement Readiness Score Card (for faculty/admin viewing their own score) -->
+                    <div class="card placement-readiness-card" style="margin-bottom: 24px;">
+                        <h3>🎯 Your Placement Readiness Score</h3>
+                        <div id="faculty-placement-readiness-content">
+                            <div class="placement-score-main">
+                                <div class="score-circle">
+                                    <span id="faculty-placement-score-value">0</span>
+                                    <span class="score-max">/ 100</span>
+                                </div>
+                            </div>
+                            <div class="placement-breakdown">
+                                <div class="breakdown-item clickable-score" onclick="navigateToCodePractice()" title="Click to view Code Practice">
+                                    <span class="breakdown-label">Code Practice:</span>
+                                    <span class="breakdown-value" id="faculty-code-practice-score">0%</span>
+                                </div>
+                                <div class="breakdown-item clickable-score" onclick="navigateToNonTechnical()" title="Click to view Non-Technical">
+                                    <span class="breakdown-label">Non-Technical:</span>
+                                    <span class="breakdown-value" id="faculty-non-technical-score">0%</span>
+                                </div>
+                                <div class="breakdown-item clickable-score" onclick="navigateToInterview()" title="Click to view AI Virtual Interview">
+                                    <span class="breakdown-label">AI Virtual Interview:</span>
+                                    <span class="breakdown-value" id="faculty-interview-score">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Batch Overview Cards -->
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <h3>📊 Batch Overview</h3>
+                            <div id="batch-overview">
+                                <div class="metric-row">
+                                    <span>Total Students:</span>
+                                    <strong id="batch-total-students">0</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Total Submissions:</span>
+                                    <strong id="batch-total-submissions">0</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Total Quiz Attempts:</span>
+                                    <strong id="batch-total-quizzes">0</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>📈 Average Scores</h3>
+                            <div id="batch-averages">
+                                <div class="metric-row">
+                                    <span>Batch Avg Accuracy:</span>
+                                    <strong id="batch-avg-accuracy">0%</strong>
+                                </div>
+                                <div class="metric-row">
+                                    <span>Batch Avg Quiz Score:</span>
+                                    <strong id="batch-avg-quiz-score">0</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Student Performance Table -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h3 style="margin: 0;">👥 Student Performance</h3>
+                            <div class="download-dropdown-container">
+                                <button class="download-btn" onclick="toggleDownloadDropdown(event)" title="Download Reports">
+                                    <span>⬇️</span> Download
+                                </button>
+                                <div id="download-dropdown" class="download-dropdown-menu">
+                                    <button class="download-option" onclick="exportStudentPerformancePDF()">
+                                        <span>📄</span> Student Performance (PDF)
+                                    </button>
+                                    <button class="download-option" onclick="exportBatchAnalyticsCSV()">
+                                        <span>📊</span> Batch Analytics (CSV)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table class="performance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Username</th>
+                                        <th>Submissions</th>
+                                        <th>Accuracy</th>
+                                        <th>Quizzes</th>
+                                        <th>Avg Quiz Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="student-performance-table">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; padding: 20px;">Loading student data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- Coding Practice Page -->
+            <div id="coding-page" class="page-content">
+                <div class="cp-stats">
+                    <div class="cp-stat">
+                        <div class="cp-icon total"></div>
+                        <div>
+                            <p class="muted">Total</p>
+                            <h3 id="cp-total">0</h3>
+                        </div>
+                    </div>
+                    <div class="cp-stat">
+                        <div class="cp-icon solved"></div>
+                        <div>
+                            <p class="muted">Solved</p>
+                            <h3 id="cp-solved">0</h3>
+                        </div>
+                    </div>
+                    <div class="cp-stat">
+                        <div class="cp-icon unsolved"></div>
+                        <div>
+                            <p class="muted">Unsolved</p>
+                            <h3 id="cp-unsolved">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cp-toolbar">
+                    <div class="cp-search">
+                        <span class="search-icon">🔍</span>
+                        <input id="cp-search-input" type="text" placeholder="Search problems">
+                    </div>
+                    <div class="cp-filters">
+                        <button class="chip active" data-filter="all" onclick="setCodingFilter('all')">All</button>
+                        <button class="chip" data-filter="solved" onclick="setCodingFilter('solved')">Solved</button>
+                        <button class="chip" data-filter="unsolved" onclick="setCodingFilter('unsolved')">Unsolved</button>
+                        <button class="btn btn-primary add-btn" onclick="openQuestionModal()">+ Add</button>
+                    </div>
+                </div>
+
+                <div id="cp-question-list" class="cp-list"></div>
+
+                <!-- Full Page Coding Question View -->
+                <div id="coding-question-view" class="coding-question-fullpage" style="display: none;">
+                    <div class="coding-view-container">
+                        <div class="coding-view-left">
+                            <div class="coding-view-header">
+                                <button class="btn btn-sm" onclick="closeCodingQuestionView()" style="margin-bottom: 16px;">← Back to Questions</button>
+                                <h2 id="coding-question-title"></h2>
+                                <div class="coding-question-meta" id="coding-question-meta"></div>
+                            </div>
+                            <div class="coding-question-content" id="coding-question-content">
+                                <!-- Question details will be inserted here -->
+                            </div>
+                        </div>
+                        <div class="coding-view-right">
+                            <div class="code-editor-container">
+                                <div class="code-editor-header">
+                                    <div class="code-editor-left">
+                                        <select id="code-language" class="language-select">
+                                            <option value="python">Python</option>
+                                            <option value="java">Java</option>
+                                            <option value="cpp">C++</option>
+                                            <option value="c">C</option>
+                                        </select>
+                                        <button class="btn btn-sm editor-tool-btn" onclick="retrieveLastCode()" title="Retrieve Last Submitted Code">
+                                            📥 Last Code
+                                        </button>
+                                        <button class="btn btn-sm editor-tool-btn" onclick="resetToTemplate()" title="Reset to Default Template">
+                                            🔄 Reset
+                                        </button>
+                                        <button class="btn btn-sm editor-tool-btn" onclick="openEditorSettings()" title="Editor Settings">
+                                            ⚙️ Settings
+                                        </button>
+                                    </div>
+                                    <div class="code-editor-actions">
+                                        <button class="btn btn-sm" onclick="runCode()">Run</button>
+                                        <button class="btn btn-primary btn-sm" onclick="submitCode()">Submit</button>
+                                    </div>
+                                </div>
+                                <textarea id="code-editor" class="code-editor" placeholder="Write your code here..."></textarea>
+                                <div class="code-output-container">
+                                    <div class="code-output-header">
+                                        <span>Output</span>
+                                    </div>
+                                    <div id="code-output" class="code-output"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Question Modal -->
+                <div id="cp-modal" class="cp-modal hidden">
+                    <div class="cp-modal-content">
+                        <div class="cp-modal-header">
+                            <div>
+                                <p class="muted">Fill in the details below</p>
+                                <h3>Add New Question</h3>
+                            </div>
+                            <button class="cp-close" onclick="closeQuestionModal()">✕</button>
+                        </div>
+                        <div class="cp-modal-body">
+                            <label>Company Name</label>
+                            <input id="cp-company" type="text" placeholder="e.g., Amazon, Google, Infosys">
+                            <div class="cp-error" id="cp-error-company"></div>
+
+                            <label>Title <span class="required-star">★</span></label>
+                            <input id="cp-title" type="text" placeholder="e.g., Two Sum">
+                            <div class="cp-error" id="cp-error-title"></div>
+
+                            <label>Question <span class="required-star">★</span></label>
+                            <textarea id="cp-description" rows="4" placeholder="Enter the coding problem statement. Example: integer operations, operators, loops, etc."></textarea>
+                            <div class="cp-error" id="cp-error-question"></div>
+
+                            <label>Test Cases <span class="required-star">★</span></label>
+                            <div id="cp-testcases-container">
+                                <div class="test-case-row">
+                                    <div class="test-case-input-group">
+                                        <label class="test-case-label">Input:</label>
+                                        <input type="text" class="test-case-input" placeholder="e.g., 2 3" data-test-case="input">
+                                    </div>
+                                    <div class="test-case-input-group">
+                                        <label class="test-case-label">Output:</label>
+                                        <input type="text" class="test-case-output" placeholder="e.g., 5" data-test-case="output">
+                                    </div>
+                                    <button type="button" class="btn-remove-testcase" onclick="removeTestCase(this)" style="display: none;">✕</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm" onclick="addTestCase()" style="margin-top: 8px;">+ Add Test Case</button>
+                            <div class="cp-error" id="cp-error-testcases"></div>
+
+                            <label>Topics <span class="required-star">★</span></label>
+                            <input id="cp-topics" type="text" placeholder="Type a topic and press Enter">
+                            <div class="chip-row" id="cp-topic-suggestions">
+                                <span class="tag ghost" onclick="addTopicChip('Arrays')">+ Arrays</span>
+                                <span class="tag ghost" onclick="addTopicChip('Strings')">+ Strings</span>
+                                <span class="tag ghost" onclick="addTopicChip('Loops')">+ Loops</span>
+                                <span class="tag ghost" onclick="addTopicChip('Recursion')">+ Recursion</span>
+                                <span class="tag ghost" onclick="addTopicChip('Dynamic Programming')">+ Dynamic Programming</span>
+                                <span class="tag ghost" onclick="addTopicChip('Trees')">+ Trees</span>
+                                <span class="tag ghost" onclick="addTopicChip('Graphs')">+ Graphs</span>
+                                <span class="tag ghost" onclick="addTopicChip('Hash Table')">+ Hash Table</span>
+                            </div>
+                            <div id="cp-topic-chips" class="chip-row"></div>
+                            <div class="cp-error" id="cp-error-topics"></div>
+                        </div>
+                        <div class="cp-modal-footer">
+                            <button class="btn" onclick="closeQuestionModal()">Cancel</button>
+                            <button class="btn btn-primary" onclick="submitNewQuestion()">Add Question</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Non-Technical Questions Page -->
+            <div id="non-technical-page" class="page-content">
+                <div class="page-header">
+                    <h2>Non-Technical Questions</h2>
+                    <button id="add-nontech-btn" class="btn btn-primary" onclick="openNonTechQuestionModal()">+ Post Question</button>
+                </div>
+                <div id="non-technical-questions-list"></div>
+            </div>
+            
+            <!-- Quiz Page -->
+            <div id="quizzes-page" class="page-content">
+                <div class="page-header">
+                    <h2>Quiz</h2>
+                    <button id="add-quiz-btn" class="btn btn-primary" onclick="openQuizModal()">+ Post Question</button>
+                </div>
+                <div id="quizzes-list"></div>
+                <div id="quiz-taking" style="display: none;">
+                    <button onclick="loadQuizzesPage()" class="btn-back-quiz" style="margin-bottom: 15px;">← Back to Quiz List</button>
+                    <h3 id="quiz-title"></h3>
+                    <div id="quiz-questions"></div>
+                    <button onclick="submitQuiz()" class="btn btn-primary">Submit Quiz</button>
+                    <div id="quiz-results" style="display: none;"></div>
+                </div>
+                <!-- Delete Mode Controls -->
+                <button id="delete-mode-btn" class="btn-delete-fixed" onclick="toggleDeleteMode()" style="display: none;">Delete</button>
+                <button id="confirm-delete-btn" class="btn-confirm-delete-fixed" onclick="confirmDeleteSelected()" style="display: none;">Delete Selected (0)</button>
+            </div>
+            
+            <!-- Assessment Page (Faculty/Admin Only) -->
+            <!-- Assessment Builder Page (Step-based) -->
+            <div id="assessment-page" class="page-content" style="display: none;">
+                <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2>📝 Assessment Builder</h2>
+                    <button onclick="showAvailableAssessments()" class="btn btn-primary" style="display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 14px; font-weight: 600;">
+                        <span style="font-size: 18px;">👁️</span>
+                        <span>Available Assessments</span>
+                    </button>
+                </div>
+                
+                <!-- Step Indicator -->
+                <div class="assessment-steps" style="max-width: 900px; margin: 20px auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+                    <div class="step-item" data-step="1" style="flex: 1; text-align: center; position: relative;">
+                        <div class="step-number active" id="step-1-indicator" style="width: 40px; height: 40px; border-radius: 50%; background: #667eea; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold;">1</div>
+                        <div class="step-label" style="font-size: 14px; color: #667eea; font-weight: 600;">Basic Info</div>
+                        <div class="step-line" style="position: absolute; top: 20px; left: 50%; width: 100%; height: 2px; background: #e0e0e0; z-index: -1;"></div>
+                    </div>
+                    <div class="step-item" data-step="2" style="flex: 1; text-align: center; position: relative;">
+                        <div class="step-number" id="step-2-indicator" style="width: 40px; height: 40px; border-radius: 50%; background: #e0e0e0; color: #999; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold;">2</div>
+                        <div class="step-label" style="font-size: 14px; color: #999;">Add Questions</div>
+                        <div class="step-line" style="position: absolute; top: 20px; left: 50%; width: 100%; height: 2px; background: #e0e0e0; z-index: -1;"></div>
+                    </div>
+                    <div class="step-item" data-step="3" style="flex: 1; text-align: center;">
+                        <div class="step-number" id="step-3-indicator" style="width: 40px; height: 40px; border-radius: 50%; background: #e0e0e0; color: #999; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold;">3</div>
+                        <div class="step-label" style="font-size: 14px; color: #999;">Review & Publish</div>
+                    </div>
+                </div>
+                
+                <div class="assessment-form-container" style="max-width: 900px; margin: 0 auto; padding: 20px;">
+                    <!-- Step 1: Basic Information -->
+                    <div id="assessment-step-1" class="assessment-step active">
+                        <form id="assessment-form" onsubmit="submitAssessmentStep1(event)">
+                            <div class="form-section" style="background: rgba(0, 0, 0, 0.95); padding: 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.1);">
+                                <h3 style="margin-top: 0; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">Step 1: Basic Information</h3>
+                                
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Assessment Title <span style="color: #ff6b6b;">★</span></label>
+                                    <input type="text" id="assessment-title" required style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;" placeholder="e.g., DSA Fundamentals Test">
+                                </div>
+                                
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Description</label>
+                                    <textarea id="assessment-description" rows="4" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; resize: vertical;" placeholder="Describe what this assessment covers..."></textarea>
+                                </div>
+                                
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Assessment Mode <span style="color: #ff6b6b;">★</span></label>
+                                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 10px;">
+                                        <label style="display: flex; align-items: center; padding: 15px; background: #000000; border: 2px solid #333; border-radius: 8px; cursor: pointer; transition: all 0.3s; color: white;" onmouseover="this.style.borderColor='#667eea'; this.style.background='#1a1a1a'" onmouseout="this.style.borderColor='#333'; this.style.background='#000000'">
+                                            <input type="radio" name="assessment-mode" value="technical_only" required style="margin-right: 10px;">
+                                            <div>
+                                                <strong style="color: white;">Technical Only</strong>
+                                                <small style="display: block; color: #ccc; font-size: 12px;">Coding tests only</small>
+                                            </div>
+                                        </label>
+                                        <label style="display: flex; align-items: center; padding: 15px; background: #000000; border: 2px solid #333; border-radius: 8px; cursor: pointer; transition: all 0.3s; color: white;" onmouseover="this.style.borderColor='#667eea'; this.style.background='#1a1a1a'" onmouseout="this.style.borderColor='#333'; this.style.background='#000000'">
+                                            <input type="radio" name="assessment-mode" value="non_technical_only" required style="margin-right: 10px;">
+                                            <div>
+                                                <strong style="color: white;">Non-Technical Only</strong>
+                                                <small style="display: block; color: #ccc; font-size: 12px;">MCQ/Fill-ups only</small>
+                                            </div>
+                                        </label>
+                                        <label style="display: flex; align-items: center; padding: 15px; background: #000000; border: 2px solid #333; border-radius: 8px; cursor: pointer; transition: all 0.3s; color: white;" onmouseover="this.style.borderColor='#667eea'; this.style.background='#1a1a1a'" onmouseout="this.style.borderColor='#333'; this.style.background='#000000'">
+                                            <input type="radio" name="assessment-mode" value="mixed" required checked style="margin-right: 10px;">
+                                            <div>
+                                                <strong style="color: white;">Mixed Test</strong>
+                                                <small style="display: block; color: #ccc; font-size: 12px;">Both types</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Difficulty <span style="color: #ff6b6b;">★</span></label>
+                                    <select id="assessment-difficulty" required style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;">
+                                        <option value="easy">Easy</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="hard">Hard</option>
+                                        <option value="na">NA</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                                    <div class="form-group">
+                                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Start Date & Time <span style="color: #ff6b6b;">★</span></label>
+                                        <input type="text" id="assessment-start-datetime" required placeholder="Select start date and time" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; background: white; cursor: pointer; color: #000000;">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">End Date & Time <span style="color: #ff6b6b;">★</span></label>
+                                        <input type="text" id="assessment-end-datetime" required placeholder="Select end date and time" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; background: white; cursor: pointer; color: #000000;">
+                                    </div>
+                                </div>
+                                
+                                <!-- Hidden inputs to store date and time separately for backend -->
+                                <input type="hidden" id="assessment-start-date">
+                                <input type="hidden" id="assessment-end-date">
+                                <input type="hidden" id="assessment-start-time">
+                                <input type="hidden" id="assessment-end-time">
+                                
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Topic Tags</label>
+                                    <input type="text" id="assessment-tags" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px;" placeholder="e.g., DSA, OOPS, DBMS, OS, CN, Aptitude, HR (comma-separated)">
+                                    <small style="color: #666; margin-top: 5px; display: block;">Separate tags with commas</small>
+                                </div>
+                                
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Assign to Batches</label>
+                                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 10px;">
+                                        <label style="display: flex; align-items: center; padding: 15px; background: #f8f9fa; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.borderColor='#667eea'; this.style.background='#f0f0ff'" onmouseout="this.style.borderColor='#e0e0e0'; this.style.background='#f8f9fa'">
+                                            <input type="checkbox" name="assigned-batches" value="1" class="batch-checkbox" style="margin-right: 10px; width: 18px; height: 18px; cursor: pointer;" onclick="handleBatchCheckboxChange()">
+                                            <div>
+                                                <strong style="color: #333;">Batch 1</strong>
+                                                <small style="display: block; color: #666; font-size: 12px;">Assign to Batch 1</small>
+                                            </div>
+                                        </label>
+                                        <label style="display: flex; align-items: center; padding: 15px; background: #f8f9fa; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.borderColor='#667eea'; this.style.background='#f0f0ff'" onmouseout="this.style.borderColor='#e0e0e0'; this.style.background='#f8f9fa'">
+                                            <input type="checkbox" name="assigned-batches" value="2" class="batch-checkbox" style="margin-right: 10px; width: 18px; height: 18px; cursor: pointer;" onclick="handleBatchCheckboxChange()">
+                                            <div>
+                                                <strong style="color: #333;">Batch 2</strong>
+                                                <small style="display: block; color: #666; font-size: 12px;">Assign to Batch 2</small>
+                                            </div>
+                                        </label>
+                                        <label style="display: flex; align-items: center; padding: 15px; background: #f8f9fa; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.borderColor='#667eea'; this.style.background='#f0f0ff'" onmouseout="this.style.borderColor='#e0e0e0'; this.style.background='#f8f9fa'">
+                                            <input type="checkbox" id="batch-both-checkbox" class="batch-checkbox" style="margin-right: 10px; width: 18px; height: 18px; cursor: pointer;" onclick="handleBatchBothCheckbox(this)">
+                                            <div>
+                                                <strong style="color: #333;">Both Batches</strong>
+                                                <small style="display: block; color: #666; font-size: 12px;">Assign to Batch 1 & 2</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <small style="color: #666; margin-top: 5px; display: block;">Select one or more batches. If none selected, assessment will be available to all batches.</small>
+                                </div>
+                                
+                                <div style="text-align: right; margin-top: 30px;">
+                                    <button type="submit" class="btn btn-primary" style="padding: 12px 30px; font-size: 16px; font-weight: 600; border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; cursor: pointer;">
+                                        Save & Continue to Step 2 →
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Step 2: Question Builder -->
+                    <div id="assessment-step-2" class="assessment-step" style="display: none;">
+                        <div class="form-section" style="background: rgba(0, 0, 0, 0.95); padding: 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.1);">
+                            <h3 style="margin-top: 0; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">Step 2: Add Questions to This Test</h3>
+                            
+                            <div style="display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+                                <button onclick="openTechnicalQuestionBuilder()" id="add-technical-btn" class="btn btn-primary" style="flex: 1; min-width: 200px; padding: 15px 20px; font-size: 16px; font-weight: 600; border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                    ➕ Add Technical Question
+                                </button>
+                                <button onclick="openNonTechnicalQuestionBuilder()" id="add-non-technical-btn" class="btn btn-secondary" style="flex: 1; min-width: 200px; padding: 15px 20px; font-size: 16px; font-weight: 600; border-radius: 8px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                    ➕ Add Non-Technical Question
+                                </button>
+                            </div>
+                            
+                            <div id="assessment-questions-list" style="min-height: 200px; padding: 20px; background: #f8f9fa; border-radius: 8px; border: 2px solid #e0e0e0;">
+                                <p style="color: #999; text-align: center; margin: 0;">No questions added yet. Click the buttons above to add questions.</p>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                                <button onclick="goToAssessmentStep(1)" class="btn btn-secondary" style="padding: 12px 30px; font-size: 16px; font-weight: 600; border-radius: 8px; background: #6c757d; border: none; color: white; cursor: pointer;">
+                                    ← Back to Step 1
+                                </button>
+                                <button onclick="goToAssessmentStep(3)" class="btn btn-primary" style="padding: 12px 30px; font-size: 16px; font-weight: 600; border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; cursor: pointer;">
+                                    Continue to Review →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Review & Publish -->
+                    <div id="assessment-step-3" class="assessment-step" style="display: none;">
+                        <div class="form-section" style="background: #000000; padding: 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <h3 style="margin-top: 0; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">Step 3: Review & Publish Assessment</h3>
+                            
+                            <div id="assessment-review-summary" style="padding: 20px; background: #1a1a1a; border-radius: 8px; margin-bottom: 20px; color: white;">
+                                <!-- Summary will be populated by JavaScript -->
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                                <button onclick="goToAssessmentStep(2)" class="btn btn-secondary" style="padding: 12px 30px; font-size: 16px; font-weight: 600; border-radius: 8px; background: #6c757d; border: none; color: white; cursor: pointer;">
+                                    ← Back to Step 2
+                                </button>
+                                <div style="display: flex; gap: 15px;">
+                                    <button onclick="saveAssessmentAsDraft()" class="btn btn-secondary" style="padding: 12px 30px; font-size: 16px; font-weight: 600; border-radius: 8px; background: #6c757d; border: none; color: white; cursor: pointer;">
+                                        Save as Draft
+                                    </button>
+                                    <button onclick="publishAssessment()" class="btn btn-primary" style="padding: 12px 30px; font-size: 16px; font-weight: 600; border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; cursor: pointer;">
+                                        Publish Test
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Technical Question Builder Modal (for Assessments) -->
+            <div id="technical-question-modal" class="cp-modal hidden" onclick="if(event.target===this) closeTechnicalQuestionBuilder()">
+                <div class="cp-modal-content" onclick="event.stopPropagation()" style="max-width: 1000px; max-height: 90vh; overflow-y: auto;">
+                    <div class="cp-modal-header">
+                        <div>
+                            <h3>Add Technical (Coding) Question</h3>
+                        </div>
+                        <button class="cp-close" onclick="closeTechnicalQuestionBuilder()">✕</button>
+                    </div>
+                    <div class="cp-modal-body">
+                        <div class="form-group">
+                            <label>Question Title <span class="required-star">★</span></label>
+                            <input type="text" id="tech-question-title" placeholder="e.g., Two Sum Problem" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Problem Description <span class="required-star">★</span></label>
+                            <textarea id="tech-question-description" rows="6" placeholder="Describe the problem in detail..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Constraints</label>
+                            <textarea id="tech-constraints" rows="3" placeholder="e.g., 1 <= n <= 10^5"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Test Cases <span class="required-star">★</span></label>
+                            <div id="tech-test-cases-container" style="border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 15px; background: rgba(0,0,0,0.6);">
+                                <div class="test-case-item" style="margin-bottom: 15px; padding: 15px; background: rgba(0,0,0,0.8); border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                        <strong>Test Case 1</strong>
+                                        <label style="display: flex; align-items: center; gap: 5px; font-size: 14px;">
+                                            <input type="checkbox" class="test-case-hidden" checked> Hidden
+                                        </label>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                        <div>
+                                            <label style="font-size: 12px; color: #666;">Input</label>
+                                            <textarea class="test-case-input" rows="3" placeholder="Test input..."></textarea>
+                                        </div>
+                                        <div>
+                                            <label style="font-size: 12px; color: #666;">Expected Output</label>
+                                            <textarea class="test-case-output" rows="3" placeholder="Expected output..."></textarea>
+                                        </div>
+                                    </div>
+                                    <button onclick="removeAssessmentTestCase(this)" class="btn btn-sm" style="background: #ff6b6b; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Remove</button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addAssessmentTestCase()" class="btn btn-sm" style="margin-top: 10px; background: #667eea; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer;">+ Add Test Case</button>
+                        </div>
+                        
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label>Marks <span class="required-star">★</span></label>
+                                <input type="number" id="tech-question-marks" min="1" value="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Difficulty</label>
+                                <select id="tech-question-difficulty">
+                                    <option value="easy">Easy</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="hard">Hard</option>
+                                    <option value="na">NA</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Live Compiler Preview (Read-only)</label>
+                            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background: #f8f9fa;">
+                                <select id="tech-preview-language" style="margin-bottom: 10px; padding: 8px; width: 150px; border: 1px solid #ddd; border-radius: 4px;">
+                                    <option value="c">C</option>
+                                    <option value="cpp">C++</option>
+                                    <option value="python" selected>Python</option>
+                                    <option value="java">Java</option>
+                                </select>
+                                <textarea id="tech-preview-code" rows="10" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Courier New', monospace; background: white;" readonly placeholder="Code preview will appear here..."></textarea>
+                                <small style="color: #666; display: block; margin-top: 5px;">This is a preview. Students will use the full compiler during the test.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cp-modal-footer">
+                        <button class="btn" onclick="closeTechnicalQuestionBuilder()">Cancel</button>
+                        <button class="btn btn-primary" onclick="submitTechnicalQuestion()">Add Question to Assessment</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Non-Technical Question Builder Modal (for Assessments) -->
+            <div id="non-technical-question-modal" class="cp-modal hidden" onclick="if(event.target===this) closeNonTechnicalQuestionBuilder()">
+                <div class="cp-modal-content" onclick="event.stopPropagation()" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+                    <div class="cp-modal-header">
+                        <div>
+                            <h3>Add Non-Technical Question</h3>
+                        </div>
+                        <button class="cp-close" onclick="closeNonTechnicalQuestionBuilder()">✕</button>
+                    </div>
+                    <div class="cp-modal-body">
+                        <div class="form-group">
+                            <label>Question Type <span class="required-star">★</span></label>
+                            <select id="nt-question-type" onchange="handleNonTechQuestionTypeChange()" required>
+                                <option value="">Select Type</option>
+                                <option value="mcq">MCQ (Multiple Choice)</option>
+                                <option value="fill_blank">Fill-in-the-blank</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Question Text <span class="required-star">★</span></label>
+                            <textarea id="nt-assessment-question" rows="4" placeholder="Enter the question text" required></textarea>
+                        </div>
+                        
+                        <!-- MCQ Fields -->
+                        <div id="nt-mcq-fields">
+                            <div class="form-group">
+                                <label>Options <span class="required-star">★</span></label>
+                                <div id="nt-assessment-options-container">
+                                    <div class="option-row" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                        <input type="text" class="nt-option-input" placeholder="Option A" data-option="A" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                                    </div>
+                                    <div class="option-row" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                        <input type="text" class="nt-option-input" placeholder="Option B" data-option="B" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                                    </div>
+                                    <div class="option-row" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                        <input type="text" class="nt-option-input" placeholder="Option C" data-option="C" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                                    </div>
+                                    <div class="option-row" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                        <input type="text" class="nt-option-input" placeholder="Option D" data-option="D" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Correct Answer <span class="required-star">★</span></label>
+                                <select id="nt-assessment-correct-answer" required>
+                                    <option value="">Select correct answer</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Fill-in-the-blank Fields -->
+                        <div id="nt-fill-blank-fields" style="display: none;">
+                            <div class="form-group">
+                                <label>Correct Answer(s) <span class="required-star">★</span></label>
+                                <textarea id="nt-fill-blank-answer" rows="3" placeholder="Enter correct answer(s), one per line if multiple"></textarea>
+                                <small style="color: #666; display: block; margin-top: 5px;">For multiple correct answers, enter one per line</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="nt-case-sensitive"> Case Sensitive
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Marks <span class="required-star">★</span></label>
+                            <input type="number" id="nt-assessment-marks" min="1" value="1" required>
+                        </div>
+                    </div>
+                    <div class="cp-modal-footer">
+                        <button class="btn" onclick="closeNonTechnicalQuestionBuilder()">Cancel</button>
+                        <button class="btn btn-primary" onclick="submitNonTechnicalQuestion()">Add Question to Assessment</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add Non-Technical Question Modal -->
+            <div id="nontech-modal" class="cp-modal hidden" onclick="if(event.target===this) closeNonTechQuestionModal()">
+                <div class="cp-modal-content" onclick="event.stopPropagation()">
+                    <div class="cp-modal-header">
+                        <div>
+                            <h3>Add Question</h3>
+                        </div>
+                        <button class="cp-close" onclick="closeNonTechQuestionModal()">✕</button>
+                    </div>
+                    <div class="cp-modal-body">
+                        <label>Question <span class="required-star">★</span></label>
+                        <textarea id="nt-question" rows="4" placeholder="Enter the question text"></textarea>
+                        <div class="cp-error" id="nt-error-question"></div>
+
+                        <label>Options <span class="required-star">★</span></label>
+                        <div id="nt-options-container">
+                            <div class="option-row">
+                                <input type="text" class="option-input" placeholder="Option A" data-option="A">
+                                <button class="btn-remove-option" onclick="removeOption(this)" style="display: none;">✕</button>
+                            </div>
+                            <div class="option-row">
+                                <input type="text" class="option-input" placeholder="Option B" data-option="B">
+                                <button class="btn-remove-option" onclick="removeOption(this)" style="display: none;">✕</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm" onclick="addOption()" style="margin-top: 8px;">+ Add Option</button>
+                        <div class="cp-error" id="nt-error-options"></div>
+
+                        <label>Correct Answer <span class="required-star">★</span></label>
+                        <select id="nt-correct-answer">
+                            <option value="">Select correct answer</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                        <div class="cp-error" id="nt-error-answer"></div>
+
+                        <label>Marks <span class="required-star">★</span></label>
+                        <input type="number" id="nt-marks" min="1" value="1" placeholder="Marks">
+                        <div class="cp-error" id="nt-error-marks"></div>
+                    </div>
+                    <div class="cp-modal-footer">
+                        <button class="btn" onclick="closeNonTechQuestionModal()">Cancel</button>
+                        <button class="btn btn-primary" onclick="submitNonTechQuestion()">Add Question</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add Quiz Modal -->
+            <div id="quiz-modal" class="cp-modal hidden" onclick="if(event.target===this) closeQuizModal()">
+                <div class="cp-modal-content" onclick="event.stopPropagation()" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+                    <div class="cp-modal-header">
+                        <div>
+                            <h3>Add Quiz</h3>
+                        </div>
+                        <button class="cp-close" onclick="closeQuizModal()">✕</button>
+                    </div>
+                    <div class="cp-modal-body">
+                        <label>Quiz Title <span class="required-star">★</span></label>
+                        <input type="text" id="quiz-modal-title" placeholder="Enter quiz title">
+                        <div class="cp-error" id="quiz-error-title"></div>
+
+                        <label>Description</label>
+                        <textarea id="quiz-modal-description" rows="2" placeholder="Enter quiz description"></textarea>
+
+                        <label>Duration (minutes)</label>
+                        <input type="number" id="quiz-modal-duration" min="1" value="60" placeholder="Duration in minutes">
+
+                        <label>Deadline</label>
+                        <input type="datetime-local" id="quiz-modal-deadline" placeholder="Set deadline (optional)">
+
+                        <label>Assign To</label>
+                        <select id="quiz-modal-assignment-type" onchange="handleAssignmentTypeChange()">
+                            <option value="entire_batch">Entire Batch</option>
+                            <option value="selected_students">Selected Students</option>
+                        </select>
+
+                        <div id="quiz-student-selector" style="display: none; margin-top: 10px;">
+                            <label>Select Students</label>
+                            <div id="quiz-selected-students" style="max-height: 150px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 10px; background: rgba(255,255,255,0.05);"></div>
+                            <button type="button" class="btn btn-sm" onclick="loadStudentsForQuiz()" style="margin-top: 10px;">Load Students</button>
+                        </div>
+
+                        <label style="display: flex; align-items: center; gap: 10px; margin-top: 15px;">
+                            <input type="checkbox" id="quiz-modal-lock-deadline" checked>
+                            <span>Lock quiz after deadline</span>
+                        </label>
+
+                        <hr style="margin: 20px 0; border-color: rgba(255,255,255,0.1);">
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                            <label style="margin: 0;">Questions <span class="required-star">★</span></label>
+                            <button type="button" class="btn btn-sm" onclick="addQuizQuestion()">+ Add Question</button>
+                        </div>
+                        <div id="quiz-questions-container"></div>
+                        <div class="cp-error" id="quiz-error-questions"></div>
+                    </div>
+                    <div class="cp-modal-footer">
+                        <button class="btn" onclick="closeQuizModal()">Cancel</button>
+                        <button class="btn btn-primary" onclick="submitQuizCreation()">Create Quiz</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Companies Page -->
+            <div id="companies-page" class="page-content">
+                <div class="page-header">
+                    <h2>Company-wise Interview Preparation</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-primary add-btn" onclick="openPostModal()">+ Post</button>
+                        <button id="delete-company-btn" class="btn btn-delete-quiz" onclick="toggleCompanyDeleteMode()" style="display: none;">🗑️ Delete</button>
+                    </div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="position: relative; max-width: 500px;">
+                        <input type="text" id="company-search-input" placeholder="🔍 Search companies..." 
+                               oninput="filterCompanies()" 
+                               style="width: 100%; padding: 12px 45px 12px 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #f2f4ff; font-size: 14px; outline: none; transition: all 0.3s;">
+                        <button onclick="clearCompanySearch()" id="clear-search-btn" 
+                                style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #8b9aff; cursor: pointer; font-size: 18px; padding: 5px; display: none;">
+                            ✕
+                        </button>
+                    </div>
+                    <div id="company-search-results" style="margin-top: 10px; color: #9cb2d4; font-size: 13px; display: none;"></div>
+                </div>
+                <div id="companies-list"></div>
+                <div id="posts-list" style="margin-top: 30px;"></div>
+                <button id="confirm-delete-company-btn" class="btn btn-danger" onclick="confirmDeleteSelectedCompanies()" style="display: none; position: fixed; bottom: 20px; right: 20px; z-index: 1000;">Delete Selected (0)</button>
+            </div>
+            
+            <!-- Company Posts Page (Individual Company View) -->
+            <div id="company-posts-page" class="page-content" style="display: none;">
+                <div class="page-header">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <button class="btn btn-sm" onclick="showCompanies()" style="padding: 8px 16px; background: rgba(102, 126, 234, 0.2); color: #8b9aff; border: 1px solid rgba(102, 126, 234, 0.3);">
+                            ← Back to Companies
+                        </button>
+                        <h2 id="company-posts-title">Company Interview Questions</h2>
+                    </div>
+                    <button class="btn btn-primary add-btn" onclick="openPostModal()">+ Post</button>
+                </div>
+                <div id="company-posts-list"></div>
+            </div>
+            
+            <!-- Post Modal -->
+            <div id="post-modal" class="cp-modal hidden" onclick="if(event.target===this) closePostModal()">
+                <div class="cp-modal-content" onclick="event.stopPropagation()">
+                    <div class="cp-modal-header">
+                        <div>
+                            <h3>Add Question</h3>
+                        </div>
+                        <button class="cp-close" onclick="closePostModal()">✕</button>
+                    </div>
+                    <div class="cp-modal-body">
+                        <form id="post-form">
+                            <label>Company Name</label>
+                            <input type="text" id="post-company" name="company_name" placeholder="Enter company name (e.g., Google, Microsoft, Amazon)">
+                            <div class="cp-error" id="post-error-company"></div>
+
+                            <label>Question</label>
+                            <textarea id="post-question" rows="4" placeholder="Enter the question text"></textarea>
+                            <div class="cp-error" id="post-error-question"></div>
+
+                            <label>Options</label>
+                            <div id="post-options-container">
+                                <div class="option-row">
+                                    <input type="text" class="option-input" placeholder="Option A" data-option="A">
+                                    <button class="btn-remove-option" onclick="removePostOption(this)" style="display: none;">✕</button>
+                                </div>
+                                <div class="option-row">
+                                    <input type="text" class="option-input" placeholder="Option B" data-option="B">
+                                    <button class="btn-remove-option" onclick="removePostOption(this)" style="display: none;">✕</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm" onclick="addPostOption()" style="margin-top: 8px;">+ Add Option</button>
+                            <div class="cp-error" id="post-error-options"></div>
+
+                            <label>Correct Answer</label>
+                            <select id="post-correct-answer">
+                                <option value="">Select correct answer</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                            <div class="cp-error" id="post-error-answer"></div>
+
+                            <hr style="margin: 20px 0; border-color: rgba(255,255,255,0.1);">
+
+                            <label>Upload File (JPG, PNG, PDF)</label>
+                            <input type="file" id="post-file" name="file" accept=".pdf,.jpg,.jpeg,.png">
+                            <small style="color: #9cb2d4; display: block; margin-top: 5px; font-size: 12px;">Accepted formats: PDF, JPG, PNG (Max 16MB)</small>
+                            <div id="file-name-display" style="margin-top: 10px; color: #8b9aff; display: none; font-size: 13px;"></div>
+
+                            <label>Description / Questions Asked in Interview / Topics</label>
+                            <textarea id="post-description" rows="5" placeholder="Add description, questions asked in interview, topics covered, or any additional information..."></textarea>
+                            <div class="cp-error" id="post-error-description"></div>
+                        </form>
+                    </div>
+                    <div class="cp-modal-footer">
+                        <button class="btn" onclick="closePostModal()">Cancel</button>
+                        <button class="btn btn-primary" onclick="submitPostQuestion()">Add Question</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resources Page -->
+            <div id="resources-page" class="page-content">
+                <div class="page-header">
+                    <h2>Learning Resources</h2>
+                    <button onclick="openResourceUploadForm()" class="btn btn-primary add-btn" id="add-resource-btn">+ Add</button>
+                </div>
+                <div class="resource-upload" id="resource-upload-form" style="display: none;">
+                    <div class="resource-upload-header">
+                        <h3>Upload Resource</h3>
+                        <button onclick="closeResourceUploadForm()" class="btn-close" title="Close">✕</button>
+                    </div>
+                    <input type="text" id="resource-title" placeholder="Title">
+                    <textarea id="resource-description" placeholder="Description"></textarea>
+                    <select id="resource-type">
+                        <option value="pdf">PDF</option>
+                        <option value="code_snippet">Code Snippet</option>
+                        <option value="flashcard">Flashcard</option>
+                        <option value="notes">Notes</option>
+                    </select>
+                    <input type="file" id="resource-file">
+                    <div class="resource-upload-actions">
+                        <button onclick="uploadResource()" class="btn btn-primary">Upload</button>
+                        <button onclick="closeResourceUploadForm()" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+                <div id="resources-list"></div>
+            </div>
+            
+            <!-- Leaderboard Page -->
+            <div id="leaderboard-page" class="page-content">
+                <h2>Leaderboard</h2>
+                <div id="leaderboard-table"></div>
+            </div>
+            
+            <!-- Available Assessments Page (Faculty/Admin) -->
+            <div id="available-assessments-page" class="page-content" style="display: none;">
+                <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2>👁️ Available Assessments</h2>
+                    </div>
+                    <button onclick="showAssessmentPage()" class="btn btn-primary" style="padding: 10px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 14px; font-weight: 600;">
+                        + Create New Assessment
+                    </button>
+                </div>
+                
+                <div id="available-assessments-loading" style="text-align: center; padding: 40px; display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Loading assessments...</p>
+                </div>
+                
+                <div id="available-assessments-error" class="error-message" style="display: none; margin-bottom: 20px;"></div>
+                
+                <div id="available-assessments-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <!-- Assessments will be loaded here -->
+                </div>
+                
+                <div id="available-assessments-empty" style="text-align: center; padding: 40px; display: none;">
+                    <p style="color: #666; font-size: 16px;">No assessments found. Create your first assessment to get started!</p>
+                    <button onclick="showAssessmentPage()" class="btn btn-primary" style="margin-top: 20px; padding: 12px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 8px; color: white; cursor: pointer; font-size: 16px; font-weight: 600;">
+                        + Create Assessment
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Assessment Results List Page (Faculty/Admin) -->
+            <div id="assessment-results-list-page" class="page-content" style="display: none;">
+                <div id="assessment-results-list-content" style="max-width: 1400px; margin: 0 auto; padding: 20px;">
+                    <!-- Results will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Student Assessments Page -->
+            <div id="student-assessments-page" class="page-content" style="display: none;">
+                <div class="page-header">
+                    <h2>📝 Available Assessments</h2>
+                    <p class="section-description">View and attempt assessments published by faculty and admin</p>
+                </div>
+                
+                <div id="assessments-loading" style="text-align: center; padding: 40px; display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Loading assessments...</p>
+                </div>
+                
+                <div id="assessments-error" class="error-message" style="display: none; margin-bottom: 20px;"></div>
+                
+                <div id="assessments-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <!-- Assessments will be loaded here -->
+                </div>
+                
+                <div id="assessments-empty" style="text-align: center; padding: 40px; display: none;">
+                    <p style="color: #666; font-size: 16px;">No assessments available at the moment. Check back later!</p>
+                </div>
+            </div>
+            
+            <!-- Assessment Attempt Page -->
+            <div id="assessment-attempt" class="page-content" style="display: none;">
+                <!-- Sticky Header -->
+                <div id="assessment-attempt-header" style="position: sticky; top: 0; z-index: 100; background: rgba(0,0,0,0.95); padding: 20px 0; border-bottom: 2px solid rgba(255,255,255,0.2); box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 30px; backdrop-filter: blur(10px);">
+                    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h2 id="attempt-assessment-title" style="margin: 0 0 5px 0; color: #667eea; font-size: 24px; font-weight: 700;">Assessment</h2>
+                            <p id="attempt-assessment-description" style="color: #666; margin: 0; font-size: 14px;"></p>
+                        </div>
+                        <div id="timer-container" style="display: flex; align-items: center; gap: 20px;">
+                            <div style="background: #27ae60; color: white; padding: 10px 20px; border-radius: 20px; font-size: 12px; font-weight: 600; box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);">
+                                Time Remaining: <span id="timer-display" style="font-weight: 700; font-family: 'Courier New', monospace;">00:00:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="assessment-attempt-content" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+                    <!-- Questions will be loaded here -->
+                </div>
+                
+                <div style="max-width: 1200px; margin: 40px auto 40px; padding: 0 20px; text-align: right;">
+                    <button onclick="submitAssessmentAttempt()" class="btn btn-primary" style="padding: 15px 40px; font-size: 16px; font-weight: 600; border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; cursor: pointer; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(102, 126, 234, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(102, 126, 234, 0.4)'">
+                        Submit Assessment
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Assessment Results Page -->
+            <div id="assessment-results-page" class="page-content" style="display: none;">
+                <div id="assessment-results-content" style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+                    <!-- Results will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Users Management Page (Admin Only) -->
+            <div id="users-page" class="page-content">
+                <div class="page-header">
+                    <h2>Users Management</h2>
+                    <p class="section-description">View and manage all platform users</p>
+                </div>
+                
+                <div class="users-filters" style="margin-bottom: 20px; display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+                    <div class="filter-group">
+                        <label for="filter-role" style="margin-right: 8px;">Role:</label>
+                        <select id="filter-role" onchange="loadUsers()" style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="">All Roles</option>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-status" style="margin-right: 8px;">Status:</label>
+                        <select id="filter-status" onchange="loadUsers()" style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="">All Status</option>
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                    <button onclick="loadUsers()" class="btn btn-primary" style="padding: 8px 16px;">Refresh</button>
+                </div>
+                
+                <div id="users-loading" style="text-align: center; padding: 40px; display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Loading users...</p>
+                </div>
+                
+                <div id="users-error" class="error-message" style="display: none; margin-bottom: 20px;"></div>
+                
+                <div id="users-table-container" style="overflow-x: auto; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <table id="users-table" class="data-table" style="width: 100%; border-collapse: collapse; background: #ffffff;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">ID</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">Username</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">Full Name</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">First Name</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">Last Name</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">Reg No</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">College Email</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">Role</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">Batch</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">Status</th>
+                                <th style="padding: 12px; text-align: left; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">Created At</th>
+                                <th style="padding: 12px; text-align: center; background: #6c5ce7; color: white; border-bottom: 2px solid #5a4fcf; font-weight: 600;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="users-empty" style="text-align: center; padding: 40px; display: none;">
+                    <p style="color: #666; font-size: 16px;">No users found.</p>
+                </div>
+            </div>
+            
+            <!-- AI Virtual Interview Page - Enhanced Flow -->
+            <div id="chatbot-page" class="page-content">
+                <h2>AI Virtual Interview</h2>
+                
+                <!-- STEP 1: Interview Type Selection -->
+                <div id="interview-type-selection" class="interview-section">
+                    <h3>Select Interview Type</h3>
+                    <p class="section-description">Choose the type of interview you want to practice</p>
+                    
+                    <!-- Privacy Notice -->
+                    <div class="privacy-notice">
+                        <div class="privacy-icon">🔒</div>
+                        <div class="privacy-content">
+                            <h4>Privacy & Security</h4>
+                            <ul>
+                                <li>✅ <strong>Resume data is not shared</strong> - Your resume information is kept private and secure</li>
+                                <li>✅ <strong>Camera data not stored</strong> - Video is used only for practice and is not recorded or saved</li>
+                                <li>✅ <strong>Interviews used only for practice</strong> - All interviews are for skill development purposes only</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-type-cards">
+                        <div class="interview-type-card" onclick="selectInterviewType('TR', this)">
+                            <div class="type-icon">💻</div>
+                            <h4>Technical Interview (TR)</h4>
+                            <p>Practice technical questions based on your resume and job requirements. Focus on programming, projects, and technical skills.</p>
+                        </div>
+                        <div class="interview-type-card" onclick="selectInterviewType('HR', this)">
+                            <div class="type-icon">🤝</div>
+                            <h4>HR Interview</h4>
+                            <p>Practice HR questions focusing on communication, behavioral scenarios, and career goals.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- STEP 2: Resume & JD Upload -->
+                <div id="interview-upload" class="interview-section" style="display: none;">
+                    <h3>Upload Your Resume & Job Description</h3>
+                    <p class="section-description">Upload your resume and job description to personalize your interview</p>
+                    
+                    <div class="file-upload-section">
+                        <label>Resume (PDF, JPG, PNG, TXT)</label>
+                        <div class="upload-container">
+                            <input type="file" id="resume-file" accept=".pdf,.jpg,.jpeg,.png,.txt" style="display: none;" onchange="handleResumeUpload(event)">
+                            <div class="upload-box" onclick="document.getElementById('resume-file').click()">
+                                <div class="upload-icon">📄</div>
+                                <p>Click to upload resume</p>
+                                <small>Supported: PDF, JPG, PNG, TXT</small>
+                            </div>
+                            <div id="resume-file-name" class="file-name-display"></div>
+                            <textarea id="resume-text" placeholder="Or paste your resume text here..." style="display: none; margin-top: 10px; width: 100%; min-height: 150px; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: white; font-family: inherit;"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="file-upload-section">
+                        <label>Job Description (PDF, TXT)</label>
+                        <div class="upload-container">
+                            <input type="file" id="jd-file" accept=".pdf,.txt" style="display: none;" onchange="handleJDUpload(event)">
+                            <div class="upload-box" onclick="document.getElementById('jd-file').click()">
+                                <div class="upload-icon">📋</div>
+                                <p>Click to upload job description</p>
+                                <small>Supported: PDF, TXT</small>
+                            </div>
+                            <div id="jd-file-name" class="file-name-display"></div>
+                            <textarea id="job-description" placeholder="Or paste job description text here..." style="display: none; margin-top: 10px; width: 100%; min-height: 150px; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: white; font-family: inherit;"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Privacy Reminder -->
+                    <div class="privacy-reminder">
+                        <div class="privacy-icon-small">🔒</div>
+                        <p><strong>Privacy Assurance:</strong> Your resume data is not shared, camera data is not stored, and interviews are used only for practice purposes.</p>
+                    </div>
+                    
+                    <div class="upload-actions">
+                        <button onclick="goBackToTypeSelection()" class="btn btn-secondary">Back</button>
+                        <button onclick="processUploadsAndStart()" class="btn btn-primary">Start Interview</button>
+                    </div>
+                </div>
+                
+                <!-- STEP 3-7: Interview Interface -->
+                <div id="interview-chat" class="interview-section" style="display: none;">
+                    <div class="interview-header">
+                        <div class="interview-info">
+                            <span class="interview-type-badge" id="current-interview-type-badge"></span>
+                            <span class="question-counter">Question <span id="current-question-number">0</span></span>
+                        </div>
+                        <button onclick="endInterviewEarly()" class="btn btn-sm btn-secondary">End Interview</button>
+                    </div>
+                    
+                    <!-- Privacy Notice During Interview -->
+                    <div class="privacy-reminder-inline">
+                        <span class="privacy-icon-small">🔒</span>
+                        <span>Your data is secure: Resume not shared • Camera not stored • Practice only</span>
+                    </div>
+                    
+                    <div class="interview-video-container">
+                        <video id="interview-video" autoplay playsinline></video>
+                        <div class="video-overlay">
+                            <div class="recording-indicator" id="recording-indicator" style="display: none;">
+                                <span class="recording-dot"></span>
+                                <span>Recording...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="chat-messages" class="chat-messages"></div>
+                    
+                    <div class="chat-input-container">
+                        <div class="answer-input-section">
+                            <textarea id="answer-text" placeholder="Type your answer here..." rows="4"></textarea>
+                            <div class="voice-input-container">
+                                <button id="start-recording-btn" onclick="startVoiceRecording()" class="btn btn-sm btn-record">
+                                    <span class="mic-icon">🎤</span> Record Voice
+                                </button>
+                                <button id="stop-recording-btn" onclick="stopVoiceRecording()" class="btn btn-sm btn-secondary btn-record" style="display: none;">
+                                    <span class="mic-icon">⏹</span> Stop
+                                </button>
+                                <div id="voice-transcript" class="voice-transcript"></div>
+                            </div>
+                        </div>
+                        <button onclick="submitAnswer()" class="btn btn-primary" id="submit-answer-btn">Submit Answer</button>
+                    </div>
+                </div>
+                
+                <!-- STEP 8: Interview Results -->
+                <div id="interview-results" class="interview-section" style="display: none;">
+                    <h3>Interview Results</h3>
+                    
+                    <div class="results-summary">
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <span class="score-value" id="final-score">0</span>
+                                <span class="score-total">/ 100</span>
+                            </div>
+                            <p class="score-label">Overall Score</p>
+                            <p class="interview-type-result" id="interview-type-result"></p>
+                        </div>
+                        
+                        <div class="score-breakdown" id="score-breakdown">
+                            <!-- Score breakdown will be inserted here -->
+                        </div>
+                    </div>
+                    
+                    <div class="feedback-section">
+                        <div class="feedback-card strengths">
+                            <h4>✅ Strengths</h4>
+                            <ul id="strengths-list"></ul>
+                        </div>
+                        
+                        <div class="feedback-card weaknesses">
+                            <h4>⚠️ Areas for Improvement</h4>
+                            <ul id="weaknesses-list"></ul>
+                        </div>
+                        
+                        <div class="feedback-card improvements">
+                            <h4>📝 Improvement Suggestions</h4>
+                            <ul id="improvements-list"></ul>
+                        </div>
+                        
+                        <div class="feedback-card resources">
+                            <h4>📚 Suggested Resources</h4>
+                            <ul id="resources-list-interview"></ul>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-section">
+                        <h4>Detailed Summary</h4>
+                        <div class="summary-text" id="summary-text"></div>
+                    </div>
+                    
+                    <!-- Practice Recommendations Section -->
+                    <div id="practice-recommendations" class="practice-recommendations-section" style="display: none;">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button onclick="startNewInterview()" class="btn btn-primary">Start New Interview</button>
+                        <button onclick="goToDashboard()" class="btn btn-secondary">Go to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Editor Settings Modal -->
+    <div id="editor-settings-modal" class="cp-modal hidden" onclick="if(event.target===this) closeEditorSettings()">
+        <div class="cp-modal-content" onclick="event.stopPropagation()" style="max-width: 500px;">
+            <div class="cp-modal-header">
+                <div>
+                    <h3>Editor Settings</h3>
+                </div>
+                <button class="cp-close" onclick="closeEditorSettings()">✕</button>
+            </div>
+            <div class="cp-modal-body">
+                <label>Font Size</label>
+                <select id="editor-font-size">
+                    <option value="12">12px</option>
+                    <option value="14" selected>14px</option>
+                    <option value="16">16px</option>
+                    <option value="18">18px</option>
+                    <option value="20">20px</option>
+                </select>
+                
+                <label>Theme</label>
+                <select id="editor-theme">
+                    <option value="dark" selected>Dark</option>
+                    <option value="light">Light</option>
+                    <option value="monokai">Monokai</option>
+                    <option value="solarized">Solarized</option>
+                </select>
+                
+                <label>Key Bindings</label>
+                <select id="editor-key-bindings">
+                    <option value="default" selected>Default</option>
+                    <option value="vim">Vim</option>
+                    <option value="emacs">Emacs</option>
+                    <option value="sublime">Sublime</option>
+                </select>
+                
+                <label>Tab Size</label>
+                <select id="editor-tab-size">
+                    <option value="2">2 spaces</option>
+                    <option value="4" selected>4 spaces</option>
+                    <option value="8">8 spaces</option>
+                </select>
+                
+                <label>Word Wrap</label>
+                <select id="editor-word-wrap">
+                    <option value="off">Off</option>
+                    <option value="on" selected>On</option>
+                </select>
+            </div>
+            <div class="cp-modal-footer">
+                <button class="btn" onclick="closeEditorSettings()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveEditorSettings()">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- AI Chatbot (Student Only) -->
+    <div id="ai-chatbot-container" class="ai-chatbot-container" style="display: none;">
+        <!-- Floating Button -->
+        <button id="ai-chatbot-button" class="ai-chatbot-button" onclick="toggleAIChatbot()" title="Ask AI Assistant">
+            <span class="ai-chatbot-icon">🤖</span>
+        </button>
+        
+        <!-- Chat Panel -->
+        <div id="ai-chatbot-panel" class="ai-chatbot-panel hidden">
+            <div class="ai-chatbot-header">
+                <div class="ai-chatbot-header-content">
+                    <span class="ai-chatbot-icon-header">🤖</span>
+                    <div>
+                        <h3>AI Assistant</h3>
+                        <p class="ai-chatbot-subtitle">Ask me anything</p>
+                    </div>
+                </div>
+                <button class="ai-chatbot-close" onclick="toggleAIChatbot()" title="Close">✕</button>
+            </div>
+            
+            <div id="ai-chatbot-messages" class="ai-chatbot-messages"></div>
+            
+            <div class="ai-chatbot-input-container">
+                <input 
+                    type="text" 
+                    id="ai-chatbot-input" 
+                    class="ai-chatbot-input" 
+                    placeholder="Type your question here..."
+                    onkeypress="handleAIChatbotKeyPress(event)"
+                >
+                <button id="ai-chatbot-send" class="ai-chatbot-send" onclick="sendAIChatbotMessage()" title="Send">
+                    <span>➤</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Student Details Modal -->
+    <div id="student-details-modal" class="modal-overlay" onclick="if(event.target === this) closeStudentDetailsModal()">
+        <div class="modal-content student-details-modal-content">
+            <div id="student-details-content">
+                <!-- Content will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom Success Notification Modal -->
+    <div id="success-notification-modal" class="notification-modal-overlay">
+        <div class="notification-modal-content">
+            <div class="notification-icon">✓</div>
+            <h3 class="notification-title">Success!</h3>
+            <p class="notification-message" id="success-notification-message"></p>
+            <button class="notification-close-btn" onclick="closeSuccessNotification()">OK</button>
+        </div>
+            
+        </div>
+    </div>
+    
+    
+    <script src="js/api.js?v=5"></script>
+    <script src="js/app.js?v=5"></script>
+    <script src="js/interview_enhanced.js?v=5"></script>
+</body>
+</html>
+
